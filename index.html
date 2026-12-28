@@ -211,7 +211,7 @@ function vEkspor(){return `<h2>Database spreadsheet</h2><div class="card">
  <label>Unit</label><select id="exu"><option>Semua</option>${UN.map(u=>`<option>${u}</option>`).join('')}</select>
  <label style="display:flex;gap:8px;align-items:center;color:var(--ink);margin-bottom:10px"><input id="exr" type="checkbox" checked style="width:auto;margin:0"> Sertakan barang rusak</label>
  <p id="exc" style="color:var(--mute);margin:0 0 12px">${exRows(true).length} barang akan diekspor</p>
- <div class="row"><button class="p" data-a="xlsx">Excel (.xlsx)</button><button class="p" data-a="pdf">PDF</button></div></div>
+ <div class="row"><button class="p" data-a="xlsx">Excel (.xlsx)</button><button class="p" data-a="pdf">PDF</button></div><button data-a="cetakSemua" style="width:100%;margin-top:8px">Cetak semua label barcode</button></div>
  <p style="color:var(--mute);font-size:13px">File Excel berisi lembar Data Barang dan Ringkasan Unit. PDF berisi tabel data barang dalam format A4 landscape.</p>`}
 
 const COLS=['No','Kode','Nama Barang','Unit','Lokasi','Kategori','Status','Peminjam','Tgl Ditambahkan'];
@@ -304,6 +304,7 @@ document.addEventListener('click',async ev=>{
  else if(a=='xlsx'){exXlsx();return}
  else if(a=='pdf'){exPdf();return}
  else if(a=='cetak'){cetak([it]);return}
+ else if(a=='cetakSemua'){const l=exRows().filter(i=>!i.rusak);if(!l.length){toast('Tidak ada label untuk dicetak');return}cetak(l);return}
  else if(a=='cetakAll'){cetak(flt(S.items.filter(i=>!i.rusak)));return}
  render();
  sinkron();
