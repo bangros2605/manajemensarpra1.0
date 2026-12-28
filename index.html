@@ -187,7 +187,7 @@ function vTambah(){return `<h2>Tambah barang</h2><div class="ph" id="phb" data-a
  <input type="file" id="ff" accept="image/*" hidden>
  <label>Nama barang</label><input id="fn" placeholder="Contoh: Proyektor Epson">
  <label>Unit</label><select id="fu">${UN.map(u=>`<option ${u==(ui.unit!='Semua'?ui.unit:'')?'selected':''}>${u}</option>`).join('')}</select>
- <label>Lokasi / ruang / Jumlah Barang</label><input id="fr" list="rl" placeholder="Contoh: Ruang Guru, Kelas 3A, Gudang"><datalist id="rl">${[...new Set(S.items.map(i=>i.ruang))].map(r=>`<option value="${e(r)}">`).join('')}</datalist>
+ <label>Lokasi / ruang / jumlah barang</label><input id="fr" list="rl" placeholder="Contoh: Ruang Guru, Kelas 3A, Gudang"><datalist id="rl">${[...new Set(S.items.map(i=>i.ruang))].map(r=>`<option value="${e(r)}">`).join('')}</datalist>
  <label>Kategori (opsional)</label><input id="fk" placeholder="Elektronik, Furnitur, Alat belajar...">
  <button class="p" style="width:100%" data-a="simpan">Simpan &amp; buat barcode</button>`}
 
